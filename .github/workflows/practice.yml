@@ -1,0 +1,25 @@
+name: Build FA Practice
+on:
+  push:
+    paths: ["practice/**", "server/**", ".github/workflows/practice.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 8}
+      - run: mvn -B -q -f practice/pom.xml package
+      - name: Package server folder
+        run: |
+          mkdir -p out/FA-Server/plugins
+          cp server/* out/FA-Server/
+          cp practice/target/FAPractice.jar out/FA-Server/plugins/
+          cd out && zip -r FA-Server.zip FA-Server
+      - name: Publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "practice-${{ github.run_number }}" out/FA-Server.zip practice/target/FAPractice.jar --title "FA Practice ${{ github.run_number }}" --notes "Unzip FA-Server, add paper.jar (1.8.8), run start.bat."

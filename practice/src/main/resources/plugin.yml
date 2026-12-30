@@ -1,0 +1,13 @@
+name: FAPractice
+version: 1.0.0
+main: com.fa.practice.Practice
+commands:
+  practice: {description: Open the queue menu}
+  leave: {description: Leave the queue or forfeit}
+  duel: {description: "Challenge a player", usage: "/duel <player> <kit>"}
+  accept: {description: Accept a duel}
+  elo: {description: Show your ratings}
+  setlobby: {description: Set the lobby, permission: fa.admin}
+  arena: {description: Manage arenas, permission: fa.admin}
+permissions:
+  fa.admin: {default: op}
