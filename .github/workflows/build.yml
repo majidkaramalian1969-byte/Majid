@@ -17,7 +17,23 @@ jobs:
         with:
           name: FAClient
           path: build/libs/*.jar
+  installer:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: FAClient
+          path: jar
+      - name: Build exe
+        shell: pwsh
+        run: |
+          $jar = (Get-ChildItem jar -Filter *.jar | Select-Object -First 1).FullName
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /out:FAClient.exe /r:System.Windows.Forms.dll "/resource:$jar,FAClient.jar" "/resource:installer\FAPack.zip,FAPack.zip" installer\Installer.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Publish download
+        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "FA Client build ${{ github.run_number }}" --notes "Put the jar in the Forge 1.8.9 mods folder."
+        run: gh release create "build-${{ github.run_number }}" FAClient.exe (Get-ChildItem jar -Filter *.jar).FullName --title "FA Client build ${{ github.run_number }}" --notes "Run FAClient.exe to install the client and FA Pack (Forge 1.8.9 required)."
