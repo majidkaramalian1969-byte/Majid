@@ -1,0 +1,23 @@
+name: Build FA Client
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FAClient
+          path: build/libs/*.jar
+      - name: Publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "FA Client build ${{ github.run_number }}" --notes "Put the jar in the Forge 1.8.9 mods folder."
