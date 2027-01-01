@@ -6,34 +6,57 @@
 <title>Fa Pack | دانلود ریسورس پک بدوارز ۱.۸.۹</title>
 <meta property="og:title" content="Fa Pack V2 - 1.8.9 Bedwars & Practice">
 <meta property="og:description" content="ریسورس پک ۳۲x برای بدوارز و پرکتیس">
+<link rel="icon" href="icon.png">
 <style>
-body{margin:0;font-family:Tahoma,system-ui,sans-serif;background:linear-gradient(#1d1638,#4a2f6e 60%,#b5607f);min-height:100vh;color:#fff;line-height:1.8}
-main{max-width:640px;margin:0 auto;padding:32px 16px;text-align:center}
-.icon{width:128px;height:128px;border-radius:20px;image-rendering:pixelated}
-.preview{width:100%;border-radius:16px;margin-top:24px}
-a.btn{display:block;margin:12px 0;padding:14px;border-radius:14px;background:#2f9e6b;color:#fff;text-decoration:none;font-weight:bold;font-size:18px}
-a.btn.alt{background:#56496e}
-section{background:#0006;border-radius:16px;padding:8px 20px;margin-top:24px;text-align:right}
-small{opacity:.7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,system-ui,sans-serif;background:#140f26;color:#f3efff;line-height:1.9}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:16px;justify-content:center;padding:10px;background:#140f26ee;flex-wrap:wrap}
+nav a{color:#cfc4f5;text-decoration:none}
+header{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(#140f2633,#140f26),url(sky-sunset.jpg) center/cover}
+header img{width:140px;height:140px;border-radius:24px;image-rendering:pixelated;box-shadow:0 12px 40px #0008}
+h1{font-size:clamp(40px,11vw,76px);margin:12px 0 0;text-shadow:0 4px 20px #000a}
+section{max-width:860px;margin:0 auto;padding:40px 16px;text-align:center}
+.btn{display:inline-block;margin:8px;padding:14px 28px;border-radius:14px;background:#2f9e6b;color:#fff;text-decoration:none;font-weight:bold;font-size:18px}
+.btn.alt{background:#56496e}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card,details,ol{background:#231b40;border-radius:16px;padding:16px}
+ol{text-align:right;padding-inline-start:40px}
+.pix{width:100%;max-width:640px;image-rendering:pixelated;background:#231b40;border-radius:16px;padding:8px}
+figure{margin:12px 0}figure img{width:100%;border-radius:16px}
+details{text-align:right;margin:10px 0}summary{cursor:pointer;font-weight:bold}
+footer{text-align:center;padding:24px;opacity:.6;font-size:13px}
 </style>
 </head>
 <body>
-<main>
-<img class="icon" src="icon.png" alt="Fa Pack">
-<h1>Fa Pack V2</h1>
+<nav><a href="#download">دانلود</a><a href="#features">ویژگی‌ها</a><a href="#gallery">گالری</a><a href="#install">نصب</a><a href="#faq">سؤال‌ها</a></nav>
+<header>
+<img src="icon.png" alt="Fa Pack">
+<h1><bdi>Fa Pack V2</bdi></h1>
 <p>ریسورس پک ۳۲x برای Bedwars و Practice در ماینکرفت ۱.۸.۹</p>
-<a class="btn" href="FaPack-V2.zip" download>دانلود ریسورس پک (۱۲ مگابایت)</a>
-<a class="btn alt" href="FaShader-Lite.zip" download>دانلود شیدر سبک (اختیاری)</a>
-<img class="preview" src="preview.png" alt="پیش‌نمایش آیتم‌ها">
-<section>
-<h2>نصب</h2>
-<ol>
-<li>OptiFine 1.8.9 را نصب کنید (برای آسمان و نور لازم است).</li>
+<a class="btn" href="#download">دانلود رایگان</a>
+</header>
+<section id="download"><h2>دانلود</h2>
+<a class="btn" href="FaPack-V2.zip" download>ریسورس پک (۱۲ مگابایت)</a>
+<a class="btn alt" href="FaShader-Lite.zip" download>شیدر سبک (اختیاری)</a></section>
+<section id="features"><h2>ویژگی‌ها</h2><div class="cards">
+<div class="card"><h3>۱۶۴ تکسچر آیتم</h3>شمشیر، ابزار، زره، کمان، غذا و پوشن</div>
+<div class="card"><h3>آسمان اختصاصی</h3>روز، غروب و شب پرستاره</div>
+<div class="card"><h3>آتش کوتاه</h3>دید بهتر موقع PvP</div>
+<div class="card"><h3>رابط جدید</h3>قلب، هات‌بار، دکمه‌ها و شاپ</div></div></section>
+<section id="gallery"><h2>گالری</h2>
+<img class="pix" src="items.png" alt="آیتم‌ها">
+<p></p><img class="pix" src="blocks.png" alt="بلاک‌ها">
+<figure><img src="sky-day.jpg" alt="آسمان روز"><figcaption>روز</figcaption></figure>
+<figure><img src="sky-sunset.jpg" alt="آسمان غروب"><figcaption>غروب</figcaption></figure>
+<figure><img src="sky-night.jpg" alt="آسمان شب"><figcaption>شب</figcaption></figure></section>
+<section id="install"><h2>نصب</h2><ol>
+<li>OptiFine 1.8.9 را نصب کنید.</li>
 <li>فایل ریسورس پک را بدون باز کردن در پوشه <bdi>resourcepacks</bdi> بگذارید.</li>
-<li>شیدر (اختیاری) را در پوشه <bdi>shaderpacks</bdi> بگذارید. روشن کردن شیدر FPS را کم می‌کند.</li>
-</ol>
-</section>
-<p><small>این پک غیررسمی است و ارتباطی با Mojang یا Microsoft ندارد.</small></p>
-</main>
+<li>در بازی از Options بخش Resource Packs آن را فعال کنید.</li>
+<li>شیدر (اختیاری) را در پوشه <bdi>shaderpacks</bdi> بگذارید.</li></ol></section>
+<section id="faq"><h2>سؤال‌های رایج</h2>
+<details><summary>آسمان عوض نشده</summary>در Video Settings گزینه Custom Sky را روشن کنید و OptiFine را بررسی کنید.</details>
+<details><summary>FPS کم شده</summary>شیدر را خاموش کنید. برای FPS بیشتر بدون شیدر بازی کنید.</details></section>
+<footer>این پک غیررسمی است و ارتباطی با Mojang یا Microsoft ندارد.</footer>
 </body>
 </html>
